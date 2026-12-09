@@ -1,9 +1,9 @@
 /* Service worker del cancionero web: guarda la app y las canciones para usarla sin conexión.
    La página se pide primero a internet (para tener siempre la última versión) y, si no hay conexión
    o tarda, sale de lo guardado. El resto de archivos llevan su versión en el nombre (?v=…). */
-const VERSION = "1025a2e4c1";
+const VERSION = "7beaf534a0";
 const CACHE = "cancionero-" + VERSION;
-const ARCHIVOS = ["./", "datos.js?v=acceead6a8", "estilos.css?v=ed04f6399e", "iconos/favicon-32.png?v=bbd217fb4c", "iconos/logo.png?v=b59148ecdd", "plantilla.js?v=709460020e", "programa.js?v=b20e70d4c6"];
+const ARCHIVOS = ["./", "datos.js?v=acceead6a8", "estilos.css?v=ed04f6399e", "iconos/favicon-32.png?v=bbd217fb4c", "iconos/logo.png?v=b59148ecdd", "plantilla.js?v=0f333318d0", "programa.js?v=c8533b265c"];
 
 self.addEventListener("install", (ev) => {
   ev.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
