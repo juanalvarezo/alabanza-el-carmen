@@ -235,17 +235,22 @@
   const PPT = (function () {
     const EMU_PT = 12700;
     const CAJA_X = 457200, CAJA_W = 11277600, CAJA_Y = 228600, CAJA_H = 6400800, MARGEN_X = 91440, MARGEN_Y = 45720;
-    const TAMANO_DEFECTO = 48, TAMANOS = [36, 40, 44, 48, 54, 60], INTERLINEA = 1.2, COLOR = "FFFFFF", FUENTE = "Calibri", TITULO_PT = 66;
+    const TAMANO_DEFECTO = 48, TAMANOS = [36, 40, 44, 48, 54, 60], INTERLINEA = 1.2, COLOR = "FFFFFF", FUENTE = "Eurostile", TITULO_PT = 66;
     const NS = 'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
       'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" ' +
       'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"';
     const REL_SLIDE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide";
     const REL_LAYOUT = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout";
     const CT_SLIDE = "application/vnd.openxmlformats-officedocument.presentationml.slide+xml";
-    const ANCHOS = { " ": 0.23, ",": 0.25, ".": 0.25, ";": 0.27, ":": 0.27, "'": 0.22, "´": 0.3, "!": 0.29, "¡": 0.29,
-      "?": 0.46, "¿": 0.46, "(": 0.3, ")": 0.3, "-": 0.31, "I": 0.25, "J": 0.32, "M": 0.86, "W": 0.89,
-      "Ñ": 0.65, "O": 0.66, "Ó": 0.66, "Q": 0.66, "G": 0.63, "D": 0.62, "C": 0.53, "A": 0.58, "Á": 0.58 };
-    const ancho = (t, pt) => Array.from(t).reduce((s, c) => s + (c in ANCHOS ? ANCHOS[c] : /\d/.test(c) ? 0.5 : 0.56), 0) * pt;
+    const ANCHO_DEFECTO = 0.68;  // igual que presentacion.py (Eurostile, algo holgada)
+    const ANCHOS = {" ": 0.27, ",": 0.31, ".": 0.31, ";": 0.31, ":": 0.31, "'": 0.29, "´": 0.26, "!": 0.35, "¡": 0.33,
+      "?": 0.54, "¿": 0.48, "(": 0.37, ")": 0.37, "-": 0.39, "A": 0.72, "B": 0.72, "C": 0.6, "D": 0.72,
+      "E": 0.64, "F": 0.6, "G": 0.71, "H": 0.77, "I": 0.33, "J": 0.43, "K": 0.72, "L": 0.56, "M": 0.95,
+      "N": 0.77, "O": 0.75, "Q": 0.75, "R": 0.72, "S": 0.66, "T": 0.62, "U": 0.74, "V": 0.7, "W": 1.04,
+      "X": 0.72, "Y": 0.67, "Z": 0.64, "Á": 0.72, "É": 0.64, "Í": 0.33, "Ó": 0.75, "Ú": 0.74, "Ü": 0.74,
+      "Ñ": 0.77, "0": 0.7, "1": 0.41, "2": 0.64, "3": 0.64, "5": 0.66, "6": 0.7, "7": 0.6, "8": 0.72,
+      "9": 0.7 };
+    const ancho = (t, pt) => Array.from(t).reduce((s, c) => s + (c in ANCHOS ? ANCHOS[c] : ANCHO_DEFECTO), 0) * pt;
     function envueltas(texto, pt, anchoPt) {
       let n = 1, actual = "";
       texto.split(/\s+/).filter(Boolean).forEach((p) => {
